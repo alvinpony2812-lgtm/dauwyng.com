@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DauwyNG</title>
+<meta name="claude:search" content="DauwyNG is a 3D driving sandbox set in a Tokyo-style city, with soft-body crash physics. Drive among traffic past towers, neon signs, houses and a temple, wreck cars that bend, and jump ramps, by day or night. A browser driving and crash simulator in the genre of BeamNG.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#9fc4e8;font:14px system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#map{position:fixed;right:12px;top:58px;width:150px;height:150px;border-radius:50%;border:2px solid #ffffff55;background:#10161e}
+.p{position:fixed;background:rgba(14,20,30,.62);border-radius:10px;padding:8px 12px}
+#dash{right:12px;bottom:12px;text-align:right;min-width:130px}
+#spd{font:700 44px/1 ui-monospace,monospace}
+#bar{height:7px;background:#ffffff30;border-radius:4px;margin-top:4px;overflow:hidden}#fill{height:100%;width:0;background:#ff6a3d}
+#top{left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 48px);background:none;padding:0}
+button{font:600 13px system-ui;color:#fff;background:rgba(14,20,30,.62);border:0;border-radius:8px;padding:8px 11px;cursor:pointer}
+button.on{background:#e8632f}
+#msg{position:fixed;left:0;right:0;top:22%;text-align:center;font:800 30px system-ui;text-shadow:0 2px 8px #000a;pointer-events:none;opacity:0;transition:opacity .3s}
+#help{left:12px;bottom:12px;line-height:1.6;font-size:12px}
+.t{position:fixed;width:64px;height:64px;border-radius:50%;font-size:22px;display:none;padding:0;touch-action:none}
+@media (pointer:coarse){.t{display:block}#help{display:none}#dash{bottom:auto;top:140px}#map{width:92px;height:92px;top:140px;right:auto;left:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="p" id="top">
+<button id="bReset">Repair (R)</button><button id="bHome">Back to start (H)</button><button id="bSlow">Slow-mo (T)</button><button id="bCar">Car (G)</button><button id="bCam">Camera (C)</button><button id="bX">X-ray (V)</button><button id="bCars">Reset cars (B)</button><button id="bNight">Night (N)</button><button id="bSnd">Sound: off</button>
+</div>
+<div id="msg"></div>
+<canvas id="map" width="300" height="300" aria-label="City map"></canvas>
+<div class="p" id="help"><b>W/S</b> or <b>↑/↓</b> throttle, brake, reverse<br><b>A/D</b> or <b>←/→</b> steer · <b>Space</b> handbrake<br>Drag to look around · scroll to zoom</div>
+<div class="p" id="dash"><div id="spd">0</div>km/h · <span id="gear">N</span><div style="margin-top:6px">Damage <span id="dmg">0</span>%</div><div id="bar"><div id="fill"></div></div><div style="font-size:12px;margin-top:4px">Worst hit: <span id="best">0</span> km/h</div></div>
+<button class="t" id="tl" style="left:14px;bottom:24px">◀</button><button class="t" id="tr" style="left:90px;bottom:24px">▶</button>
+<button class="t" id="tu" style="right:14px;bottom:100px">▲</button><button class="t" id="td" style="right:14px;bottom:24px">▼</button><button class="t" id="th" style="right:90px;bottom:24px;font-size:13px">DRIFT</button>
+<script src="city.js"></script>
+<script src="physics.js"></script>
+<script src="models.js"></script>
+<script src="game.js"></script>
+</body></html>
